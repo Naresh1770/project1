@@ -5,10 +5,14 @@ const { createProxyMiddleware } = require("http-proxy-middleware");
 
 const app = express();
 
+const BACKEND_URL = process.env.BACKEND_URL || "http://localhost:5000";
+
+const PORT = process.env.PORT || 3000;
+
 app.use(
     "/api",
     createProxyMiddleware({
-        target: "http://backend:5000",
+        target: BACKEND_URL,
         changeOrigin: true,
         pathRewrite: {
             "^/api": ""
@@ -18,6 +22,7 @@ app.use(
 
 app.use(express.static(path.join(__dirname, "public")));
 
-app.listen(3000, "0.0.0.0", () => {
-    console.log("Frontend running on port 3000");
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Frontend running on port ${PORT}`);
+    console.log(`Backend URL: ${BACKEND_URL}`);
 });
